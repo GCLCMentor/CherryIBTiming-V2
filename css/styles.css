@@ -1,0 +1,481 @@
+/*
+ * @proyecto        Cherry Ib Timing V2
+ * Una herramienta web para la gestión del tiempo durante las examinaciones del Programa del Diploma del Bachillerato Internacional (IB).
+ * @archivo         css/styles.css
+ * @creación        18-Oct-2025 · Última actualización: 18-Oct-2025.
+ * @version         2.0
+ * @tecnologías     CSS.
+ * @descripción     Esta hoja de estilos define toda la apariencia visual de la aplicación.
+ * Contiene las reglas para la maquetación, tipografía, colores y diseño responsivo del 'index.php' y 'timer.php'.
+ */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-y: hidden; /* Oculta el scrollbar vertical */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.7vw;
+    line-height: 1em;
+}
+
+h2 {
+    font-size: 2.5em;
+}
+
+/* Header and Logos */
+.header-main {
+    display: flex;              /* Activa Flexbox */
+    align-items: center;        /* Centra los items verticalmente */
+    gap: 20px;                  /* Espacio entre logos y título */
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.header-logos {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 20px 20px 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+.header-logos img {
+    max-height: 100%;
+    max-width: 100%;
+}
+
+header h1 {
+    color: #005a9c;
+}
+
+.selection-menu {
+    padding-top: 11px;
+}
+
+.time-display {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+
+.current-time p {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin: 0;
+}
+
+#timer-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.exam-timer {
+    width: 100%;
+    border: 1px solid #ddd;
+    padding: 0 40px 0 40px;
+    border-radius: 8px;
+}
+
+.exam-timer .countdown p {
+    font-size: 7em;
+    font-weight: bold;
+    margin: 10px 0;
+    transition: color 0.5s ease;
+}
+
+.exam-timer .countdown h3 {
+    font-size: 3em;
+    font-weight: bold;
+    margin: 0;
+    transition: color 0.5s ease;
+}
+
+/* Timer Colors */
+.timer-blue { color: #007bff; }
+.timer-green { color: #28a745; }
+.timer-orange { color: #fd7e14; }
+.timer-red { color: #dc3545; }
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+    flex: 1; /* Permite que los elementos dentro de un form-row crezcan por igual */
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bolder;
+}
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.form-row {
+    display: flex;
+    gap: 15px; /* Espacio entre los campos */
+}
+
+.controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1em;
+}
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.btn_back {
+    background-color: #8792a1;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1em;
+}
+.btn_back:hover {
+    background-color: #454d5e;
+}
+
+/* Modal Styles */
+.modal-background {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.75);
+}
+.modal-content {
+    background-color: #000000;
+    padding: 60px 120px;
+    border: 1px solid #888;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+    min-height: 345px; /* Fija una altura mínima para el modal */
+}
+.modal-content h2 {
+    margin-top: 0;
+    color: #ffffff;
+}
+.modal-content p {
+    font-size: 5em;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 10px 0;
+}
+footer {
+    padding-top: 33px;
+    font-size: 0.9vw;
+}
+
+/* ===== ESTILOS PARA EL HEADER DE TIMER.HTML ===== */
+
+/* Contenedor principal del header en timer.php */
+.timer-header {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 20px;
+}
+
+/* 1. Contenedor de los logos (Izquierda) */
+.timer-header .header-logos2 {
+    flex: 1 1 25%; /* Ocupa 25% del ancho */
+    display: flex;
+    justify-content: space-evenly; /* Alinea los logos a la izquierda */
+    align-items: center;
+    gap: 15px;
+}
+.timer-header .header-logos2 img {
+    max-height: 145px;
+    width: auto; /* Mantiene la proporción */
+}
+
+/* 2. Contenedor del título (Centro) */
+.timer-header .header-title2 {
+    flex: 1 1 50%; /* Ocupa 50% del ancho */
+    text-align: center;
+}
+.timer-header .header-title2 h1 {
+    margin: 0;
+    color: #005a9c;
+    font-size: 2.5vw;           /* Ajusta el tamaño si es necesario */
+    line-height: 1.1em;
+}
+
+/* 3. Contenedor de la hora (Derecha) */
+.timer-header .header-time2 {
+    flex: 1 1 25%; /* Ocupa 25% del ancho */
+    text-align: center;
+}
+.timer-header .header-time2 h3 {
+    margin: 0 0 5px 0;
+    font-size: 2.1em;
+    font-weight: bold;
+    color: #666;
+}
+.timer-header .header-time2 p {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* --- Estilos para el resumen de información del examen --- */
+.exam-info {
+    display: none;
+    margin: 10px 0 25px 0;
+    padding: 15px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    font-size: 1.5em;
+    color: #333;
+}
+.exam-info p {
+    margin: 5px 0;
+}
+
+/* --- Estilos para el botón y panel de información del supervisor --- */
+
+.exam-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 10px 0 10px 0;
+}
+
+.info-btn {
+    background-color: #e9ecef;
+    color: #495057;
+    border: 1px solid #ced4da;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+}
+
+.info-btn:hover {
+    background-color: #dee2e6;
+}
+
+.info-modal {
+    position: fixed;
+    top: 20px;
+    right: 0;
+    width: 320px;
+    height: auto;
+    background-color: white;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+    border-radius: 8px 0 0 8px;
+    z-index: 1001;
+    padding: 20px;
+    text-align: left;
+    transform: translateX(100%); /* Oculto fuera de la pantalla */
+    transition: transform 0.3s ease-in-out;
+}
+
+.info-modal.is-visible {
+    transform: translateX(0); /* Visible en la pantalla */
+}
+
+.info-modal h4 {
+    margin-top: 0;
+    color: #005a9c;
+}
+
+.info-modal p {
+    margin: 10px 0;
+    font-size: 0.9em;
+}
+
+.info-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.info-modal-close:hover {
+    color: #333;
+}
+
+/* --- Estilos para la Leyenda de Colores --- */
+.color-legend {
+    margin-top: 25px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px; /* Espacio entre los items de la leyenda */
+    font-size: 1.1em;
+    color: #333;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacio entre el color y el texto */
+}
+
+.legend-item span {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.legend-color-green {
+    background-color: #28a745; /* Mismo color que .timer-green */
+}
+
+.legend-color-orange {
+    background-color: #fd7e14; /* Mismo color que .timer-orange */
+}
+
+/* --- Estilos para el parpadeo del temporizador finalizado --- */
+@keyframes blink-animation {
+    50% {
+        opacity: 0;
+    }
+}
+
+.timer-blink-effect {
+    animation: blink-animation 1s step-end 5; /* Parpadea 5 veces */
+}
+
+/* --- Estilos para el Mensaje de Estado del Examen --- */
+.status-message {
+    display: none;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-top: 15px;
+    padding: 20px;
+    height: 22px; /* Previene que el layout salte cuando aparece el texto */
+    transition: color 0.5s ease;
+}
+
+/* --- Estilos para el mensaje de Reading Time --- */
+.reading-instructions {
+    font-size: 1.2em;  /* Tamaño de letra un poco más grande */
+    color: #444;      /* Un color de texto un poco más suave */
+    margin-top: 25px;  /* Espacio superior para separarlo del contador */
+    line-height: 1.5;  /* Espacio entre líneas para mejor legibilidad */
+    max-width: 90%;    /* Asegura que el texto no se extienda demasiado en pantallas anchas */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Estilos para los botones del Modal --- */
+.modal-controls {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end; /* Alinea los botones a la derecha */
+    gap: 10px; /* Espacio entre los botones */
+}
+
+/* Hace los botones del modal más pequeños */
+.modal-controls .btn {
+    padding: 8px 16px;
+    font-size: 0.75em;
+    font-weight: bold;
+}
+
+.btn-pause {
+    background-color: #27292b;
+    border-color: #27292b;
+}
+
+.btn-pause:hover {
+    background-color: #393d41;
+    border-color: #393d41;
+}
+
+.btn-resume {
+    background-color: #27292b;
+    border-color: #27292b;
+}
+
+.btn-resume:hover {
+    background-color: #393d41;
+    border-color: #393d41;
+}
+
+.btn-stop {
+    background-color: #27292b;
+    border-color: #27292b;
+}
+
+.btn-stop:hover {
+    background-color: #393d41;
+    border-color: #393d41;
+}
